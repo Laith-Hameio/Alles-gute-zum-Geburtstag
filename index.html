@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alles Gute zum Geburtstag!</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fce38a, #f38181); 
+            font-family: 'Poppins', 'Noto Sans Georgian', sans-serif;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* زر تغيير اللغة */
+        #langToggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: #d63031;
+            border: 2px solid #d63031;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 20;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        #langToggle:hover {
+            background-color: #d63031;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        /* المربع الأحمر (الواجهة الأولى) */
+        #introContainer {
+            background: #e74c3c;
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            color: white;
+        }
+
+        #introContainer h1 {
+            margin: 0 0 30px 0;
+            font-size: 2em;
+        }
+
+        /* زر فتح الهدية */
+        #openGiftBtn {
+            background-color: #ffffff;
+            color: #e74c3c;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        #openGiftBtn:hover {
+            transform: scale(1.1);
+        }
+
+        /* البطاقة الرئيسية (الواجهة الثانية المخفية) */
+        #mainCard {
+            display: none; /* مخفية في البداية */
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            max-width: 600px;
+            width: 90%;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #mainCard h1 {
+            color: #d63031;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        #mainCard p {
+            color: #2d3436;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ملف الموسيقى (يجب وضع ملف song.mp3 في نفس المجلد) -->
+    <audio id="bdayMusic" src="song.mp3"></audio>
+
+    <!-- زر التبديل -->
+    <button id="langToggle">🇬🇪 შეცვალე ენა</button>
+
+    <!-- الواجهة الأولى: المربع الأحمر -->
+    <div id="introContainer">
+        <h1 id="introText">Alles Gute zum Geburtstag! 🎂</h1>
+        <button id="openGiftBtn">Geschenk öffnen 🎁</button>
+    </div>
+
+    <!-- الواجهة الثانية: رسالة الشكر -->
+    <div id="mainCard">
+        <h1 id="title">Liebe Frau Schröder!</h1>
+        <p id="message">Ich wünsche Ihnen von Herzen alles erdenklich Gute zu Ihrem Geburtstag! Ich möchte diesen besonderen Tag nutzen, um mich für Ihre großartige Unterstützung und Ihren tollen Unterricht zu bedanken. Möge Ihr neues Lebensjahr voller Freude, Gesundheit und schöner Momente sein. Dieses kleine Projekt ist ein Geschenk für Sie!</p>
+    </div>
+
+    <script>
+        const translations = {
+            de: {
+                introTitle: "Alles Gute zum Geburtstag! 🎂",
+                introBtn: "Geschenk öffnen 🎁",
+                title: "Liebe Frau Schröder!",
+                message: "Ich wünsche Ihnen von Herzen alles erdenklich Gute zu Ihrem Geburtstag! Ich möchte diesen besonderen Tag nutzen, um mich für Ihre großartige Unterstützung und Ihren tollen Unterricht zu bedanken. Möge Ihr neues Lebensjahr voller Freude, Gesundheit und schöner Momente sein. Dieses kleine Projekt ist ein Geschenk für Sie!",
+                langBtn: "🇬🇪 შეცვალე ენა"
+            },
+            ka: {
+                introTitle: "გილოცავთ დაბადების დღეს! 🎂",
+                introBtn: "საჩუქრის გახსნა 🎁",
+                title: "ძვირფასო მასწავლებელო Schröder!",
+                message: "გულითადად გილოცავთ დაბადების დღეს! მინდა ეს განსაკუთრებული დღე გამოვიყენო იმისთვის, რომ დიდი მადლობა გადაგიხადოთ თქვენი შესანიშნავი მხარდაჭერისა და საოცარი გაკვეთილებისთვის. გისურვებთ, რომ თქვენი ცხოვრების ახალი წელი ყოფილიყოს სიხარულით, ჯანმრთელობითა და ლამაზი მომენტებით სავსე. ეს პატარა პროექტი არის საჩუქარი თქვენთვის!",
+                langBtn: "🇩🇪 Auf Deutsch"
+            }
+        };
+
+        let currentLang = 'de';
+        
+        // جلب العناصر
+        const langBtnEl = document.getElementById('langToggle');
+        
+        const introTextEl = document.getElementById('introText');
+        const openBtnEl = document.getElementById('openGiftBtn');
+        const introContainer = document.getElementById('introContainer');
+        
+        const mainCard = document.getElementById('mainCard');
+        const titleEl = document.getElementById('title');
+        const messageEl = document.getElementById('message');
+        
+        const music = document.getElementById('bdayMusic');
+
+        // تغيير اللغة
+        langBtnEl.addEventListener('click', () => {
+            currentLang = currentLang === 'de' ? 'ka' : 'de';
+            
+            // تحديث النصوص
+            introTextEl.innerText = translations[currentLang].introTitle;
+            openBtnEl.innerText = translations[currentLang].introBtn;
+            titleEl.innerText = translations[currentLang].title;
+            messageEl.innerText = translations[currentLang].message;
+            langBtnEl.innerText = translations[currentLang].langBtn;
+        });
+
+        // زر فتح الهدية
+        openBtnEl.addEventListener('click', () => {
+            // إخفاء المربع الأحمر
+            introContainer.style.opacity = 0;
+            introContainer.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                introContainer.style.display = 'none';
+                
+                // إظهار البطاقة الرئيسية
+                mainCard.style.display = 'block';
+                // تأخير بسيط لتطبيق التأثير الحركي
+                setTimeout(() => {
+                    mainCard.style.opacity = 1;
+                    mainCard.style.transform = 'scale(1)';
+                }, 50);
+
+                // تشغيل الموسيقى
+                music.play();
+
+                // تشغيل القصاصات (Confetti)
+                fireConfetti();
+                
+            }, 500); // ينتظر نصف ثانية حتى يختفي المربع الأول
+        });
+
+        // دالة القصاصات
+        function fireConfetti() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount,
+                origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+              }));
+              confetti(Object.assign({}, defaults, { particleCount,
+                origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+              }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
